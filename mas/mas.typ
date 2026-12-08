@@ -98,7 +98,7 @@ $ dv(,t) pdv((T - V), dot(q_j)) - pdv((T-V), q_j) = 0. $
 questo ci permette di esprimere la differenza tra energia cinetica e potenziale introducendo una nuova funzione.
 Definiamo la funzione Lagrangiana come $L = T - V$:
 $ dv(,t) pdv(L, dot(q_j)) - pdv(L, q_j) = 0. $
-Queste equazioni prendono il nome di equazioni di Eulero-Lagrange. Inoltre vale che, se $L(q, dot(q), t)$ è una lagrangiana approssimata,
+Queste equazioni prendono il nome di equazioni di Lagrange. Inoltre vale che, se $L(q, dot(q), t)$ è una lagrangiana approssimata,
 e le forze sono funzioni esplicite del tempo $F(q, t)$ allora:
 $ L' (q, dot(q), t) = L(q, dot(q), t) + dv(F,t) $
 è a sua volta una lagrangiana del sistema. Se i vincoli sono _anolonomi_ non è possibile utilizzare la derivazione appena descritta 
@@ -120,7 +120,7 @@ e le corrispondenti equazioni del moto implicano $arrow(p) = "cost."$, $forall i
 
 = Potenziali con dipendenza dalla velocità e funzione di dissipazione di Rayleigh
 
-Se non esiste una funzione potenziale $V$, le eq. E-L possono essere riscritte in forma canonica se la forza è ottenuta da una funzione $U(q, dot(q))$:
+Se non esiste una funzione potenziale $V$, le eq. Lagrange possono essere riscritte in forma canonica se la forza è ottenuta da una funzione $U(q, dot(q))$:
 $ Q_j = - pdv(U, q_j) + dv(,t) pdv(U, dot(q_j)) $
 Con la lagrangiana data da $L = T - U$. In questo caso $U$ ha il significato di potenziale generalizzato o _potenziale dipendente dalla velocità_.
 Questo potenziale è di importanza nel contesto di cariche in moto in un campo elettromagnetico.
@@ -129,17 +129,65 @@ Sia $p$ una particella di carica $q$ e massa $m$ in moto in un campo elettromagn
 La forza di Lorentz che agisce sulla particella è:
 $ arrow(F) = q[arrow(E) + (arrow(v) times arrow(B))] $
 possiamo esprimere il campo elettromagnetico tramite un potenziale scalare $phi$ ed un potenziale vettore $arrow(A)$ dipendenti dalle medesime variabili.
-$ arrow(E) = - grad phi - pdv(arrow(A), t)), quad arrow(B) = curl arrow(A) $
-in questo modo il potenziale generalizzato, da cui possiamo derivare la formula di Lorentz:
+$ arrow(E) = - grad phi - pdv(arrow(A), t), quad arrow(B) = curl arrow(A) $
+Quindi
+$ arrow(F) = q[- grad phi - pdv(arrow(A),t) + arrow(v) times (curl arrow(A))] $
+in questo modo introducendo il potenziale generalizzato seguente, possiamo derivare la formula di Lorentz in termini di coordinate generalizzate:
 $ U = q phi - q arrow(A) dot arrow(v), $
 con lagrangiana $L = T - U$:
 $ L = 1/2 m v^2 - q phi + q arrow(A) dot arrow(v). $
-Considerando unicamente il termine in $x$ delle equazioni di E-L:
+Considerando unicamente il termine in $x$ delle equazioni di Lagrange:
 $ m dot.double(x) = q ( v_x pdv(A_x, x) + v_y pdv(A_y, x) + v_z pdv(A_z, x) ) - q (pdv(phi, x) + dv(A_x, t)). $
 Tra la derivata totale e quella parziale di $A_x$ rispetto al tempo vige la seguente relazione:
 $ dv(A_x, t) = pdv(A_x, t) + arrow(v) dot grad A_x = pdv(A_x, t) + v_x pdv(A_x, x) + v_y pdv(A_x, y) + v_z pdv(A_x, z) $
 Sappiamo inoltre che:
-$ ( arrow(v) times arrow(B) )_x = v_y (pdv(A_y), x) - pdv(A_z, y)) + v_z (pdv(A_z, x) - pdv(A_x, z)) $
+$ ( arrow(v) times arrow(B) )_x = v_y (pdv(A_y, x) - pdv(A_z, y)) + v_z (pdv(A_z, x) - pdv(A_x, z)) $
 combinando queste relazioni otteniamo nuovamente la formula di Lorentz:
 $ m dot.double(x) = q [ E_x + (arrow(v) times arrow(B))_x ] $
 La forza di Lorentz è derivabile da potenziale scalare e potenziale vettore.
+
+= Il principio di Hamilton
+
+Le equazioni di Lagrange possono essere derivate da un principio primo che tiene conto della configurazione del sistema.
+Le $n$ coordinate generalizzate $q_j$ sono indipendenti se i vincoli sono olonomi.
+Quindi possiamo disporle come variabili indipendenti in uno spazio immaginario, lo spazio delle fasi.
+La configurazione del sistema corrisponde ad un punto nello spazio delle fasi, il tempo è un parametro della curva nello sdf.
+
+Se il sistema in esame ha un potenziale scalare generalizzato $V(q, dot(q), t)$, funzione eventualmente della posizione, velocità e tempo,
+allora si dice _monogenico_. Per sistemi monogenici, se i vincoli sono olonomi vale il seguente principio di Hamilton, dove la quantità
+$S$ si chiama azione. L'azione ha le dimensioni di un $"energia" times "tempo"$:
+$ S = integral_(t_1)^(t_2) L(q, dot(q), t) dd(t). $
+Noi cerchiamo quei cammini di integrazione tali per cui, l'azione risulta minima. Questo succede perché il percorso di minima azione corrisponde a quel cammino
+che variato infinitesimalmente mantiene l'integrale costante.
+La condizione è quindi
+$ delta S = delta integral_(t_1)^(t_2) L(q, dot(q), t) dd(t) = 0 $
+dove il $delta$ assume significato di variazione infinitesimale immaginaria, come in precedenza.
+
+== Caso bidimensionale
+
+Per comprendere il caso generale, analizziamo prima il caso speciale in due dimensioni.
+Lavoreremo con una funzione del tipo $f(y, dot(y), x)$, dove $y(x)$ e $dot(y) = dv(y,x)$.
+La verifica quindi è relativa alla quantità:
+$ I = integral_(x_1)^(x_2) f(y, dot(y), x) dd(x) $
+e quindi alla condizione di integrale costante:
+$ delta I = delta integral_(x_1)^(x_2) f(y, dot(y), x) dd(x) = 0 $
+Questa quantità è dipendente dal tipo di variazione del cammino.
+Possiamo esprimerla prendendo in considerazione una classe di curve che variano dalla curva corretta tramite un parametro $alpha$.
+$ y(x, alpha) = y(x, 0) + alpha eta(x) $
+dove $y(x, 0)$ è il cammino corretto, e $eta(x)$ una funzione arbitraria che si annulla agli estremi del cammino $(x_1, x_2)$.
+Quindi vale:
+$ delta I = delta integral_(x_1)^(x_2) f(y(x, alpha), dot(y)(x, alpha), x) dd(x) = 0 $ 
+Sappiamo che:
+$ delta f = pdv(f, y)pdv(y, alpha) + pdv(f, dot(y))pdv(dot(y), alpha) delta y $
+allora
+$ integral_(x_1)^(x_2) pdv(f, y)pdv(y, alpha) + pdv(f, dot(y))pdv(dot(y), alpha) delta y dd(x) $
+Consideriamo il secondo integrale:
+$ integral_(x_1)^(x_2) pdv(f, dot(y)) pdv(dot(y), alpha) delta y dd(x) $
+integrando per parti otteniamo:
+$ integral_(x_1)^(x_2) pdv(f, dot(y)) pdv(dot(y), alpha) delta y dd(x) = pdv(f, dot(y)) pdv(y, alpha) |_(x_1)^(x_2) - integral_(x_1)^(x_2) dv(,t) (pdv(f, dot(y))) pdv(y, alpha) delta y dd(x) $
+Il termine $f g|$ si annulla perché tutte le curve considerate si annullano agli estremi in $eta(x)$, e la derivata rispetto ad $alpha$ si vanifica.
+
+L'integrale generale, alla luce dei commenti, risulta essere depositario di una equazione differenziale molto simile alle equazioni di Lagrange.
+$ delta I = integral_(x_1)^(x_2) [pdv(f, y) - dv(,t) (pdv(f, dot(y)))] pdv(y, alpha) delta y dd(x) = 0 $
+
+

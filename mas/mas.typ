@@ -184,10 +184,149 @@ $ integral_(x_1)^(x_2) pdv(f, y)pdv(y, alpha) + pdv(f, dot(y))pdv(dot(y), alpha)
 Consideriamo il secondo integrale:
 $ integral_(x_1)^(x_2) pdv(f, dot(y)) pdv(dot(y), alpha) delta y dd(x) $
 integrando per parti otteniamo:
-$ integral_(x_1)^(x_2) pdv(f, dot(y)) pdv(dot(y), alpha) delta y dd(x) = pdv(f, dot(y)) pdv(y, alpha) |_(x_1)^(x_2) - integral_(x_1)^(x_2) dv(,t) (pdv(f, dot(y))) pdv(y, alpha) delta y dd(x) $
+$ integral_(x_1)^(x_2) pdv(f, dot(y)) pdv(dot(y), alpha) delta y dd(x) = evaluated(pdv(f, dot(y)) pdv(y, alpha))_(x_1)^(x_2) - integral_(x_1)^(x_2) dv(,t) (pdv(f, dot(y))) pdv(y, alpha) delta y dd(x) $
 Il termine $f g|$ si annulla perché tutte le curve considerate si annullano agli estremi in $eta(x)$, e la derivata rispetto ad $alpha$ si vanifica.
 
 L'integrale generale, alla luce dei commenti, risulta essere depositario di una equazione differenziale molto simile alle equazioni di Lagrange.
 $ delta I = integral_(x_1)^(x_2) [pdv(f, y) - dv(,t) (pdv(f, dot(y)))] pdv(y, alpha) delta y dd(x) = 0 $
+
+Il caso generale a n-dimensioni segue banalmente dal bidimensionale considerando n-funzioni del tipo $f(y, dot(y), x)$.
+Con le opportune sostituzioni:
+$ x arrow.r.long t, quad y arrow.r.long q, quad f arrow.r.long L $
+otteniamo la condizione generale cercata:
+$ delta S = integral_(t_1)^(t_2) sum_j [pdv(L, q_j) - dv(,t) (pdv(L, dot(q_j)))] delta q_j dd(x) = 0 $
+
+= Teoremi di conservazione e proprietà di simmetria
+
+#emph(text(blue)[
+  Che cosa sono gli integrali primi? $f(q_1, q_2, ..., dot(q)_1, dot(q)_2, ..., t)$
+])
+
+== Momenti generalizzati
+Consideriamo la lagrangiana per una particella in moto in un campo di forze conservativo, con le forze dipendenti dalla posizione.
+$ L = T - V = 1/2 sum_(i=1)^N m_i arrow(dot(r_i)) - V(arrow(r_1), arrow(r_2), ..., arrow(r_N)) $
+derivando rispetto a $dot(x_i)$ otteniamo:
+$ pdv(L, dot(x)_i) = pdv(T, dot(x)_i) = pdv(, dot(x)_i) sum_(j=1)^N 1/2 m_i (dot(x)_j^2 + dot(y)_j^2 + dot(z)_j^2) = m_i dot(x)_i = p_(x i) $
+questo risultato suggerisce una generalizzazione della quantità di moto. Definiamo il *momento generalizzato* associato ad una 
+coordinata generalizzata $q_j$ come:
+$ p_j eq.triple pdv(L, dot(q)_j) $
+La dimensione di $p_j$ è influenzata da quella di $q_j$, ad esempio se $q_j$ è posizione allora $p_j$ è momento, se differisce la dimensione
+di $q_j$ anche quella di $p_j$ ne risente.
+
+Consideriamo il caso di una particella libera di muoversi in un piano, coordinate polari:
+$ x = r "cos" theta, quad y = r "sin" theta. $
+Se la particella non è soggetta a forze abbiamo $L = T$:
+$ L = 1/2 m (dot(x)^2 + dot(y)^2) = 1/2 m (dot(r)^2 + r^2 dot(theta)^2) $
+I momenti coniugati a $r$ e $theta$ sono:
+$ p_r = pdv(L, dot(r)) = m dot(r), quad p_theta = pdv(L, dot(theta)) = m r^2 dot(theta); $
+Le quantità appena descritte hanno dimensioni rispettivamente di una _quantità di moto_ e di un _momento angolare_.
+
+Se il potenziale dipende a sua volta dalla velocità, come nel caso dell'elettromagnetismo, si origina un contributo al momento angolare dovuto al potenziale vettore. Immaginiamo di lavorare con delle particelle immerse in un campo elettromagnetico:
+$ L = sum_i 1/2 m_i dot(r)_i^2 - sum_i q_i phi(x_i) + sum_i q_i arrow(A)(x_i) dot arrow(dot(r))_i $
+in questo caso i valori $q_i$ sono le cariche. Come si vede dalla seguente, il momento angolare ha un contributo in più:
+$ p_(i x) = pdv(L, dot(x)_i) = m_i dot(x)_i + q_i A_x. $
+
+Se la Lagrangiana del sistema non contiene una coordinata $q_j$ (nonostante possa contenere $dot(q)_j$), allora tale coordinata
+si dice _ciclica_ o _ignorabile_.
+In tal caso le equazioni del moto si riducono a:
+$
+dv(,t) pdv(L, dot(q)_j) - pdv(L, q_j) = 0\
+
+dv(,t) pdv(L, dot(q)_j) = 0\
+
+dv(p_j, t) = 0
+$
+che significa
+$ p_j = "const." $
+
+*Teorema generale di conservazione*
+#align(center)[
+  _Il momento generalizzato coniugato rispetto ad una coordinata ciclica si conserva_
+]
+
+== Procedura di Routh per la Lagrangiana
+La procedura consiste nel modificare la lagrangiana, nel caso in cui sia presente una coordinata ciclica, e renderla dipendente 
+esclusivamente dalle altre coordinate. 
+Per fare questo dobbiamo trovare il modo di sostituire alla dipendenza dalla velocità il valore costante per il momento generalizzato coniugato.
+
+Prima di iniziare, prestiamo attenzione a come queste leggi di conservazione dei momenti generalizzati siano più generali di quelle precedentemente ricavate.
+Ad esempio, il caso di una singola particella in un campo in cui $phi$ e $arrow(A)$ sono indipendenti dalla posizione.
+Questo implica che $x$ non appaia mai nella lagrangiana $L$ e sia quindi ciclica.
+Il momento canonico corrispondente $p_x$ deve quindi necessariamente conservarsi.
+$ p_x = m dot(x) + q A_x = "const." $
+Come evidente, a conservarsi è la somma tra il momento lineare ed il contributo dovuto al campo. Nel limite opportuno, questa condizione si riduce
+ovviamente a quella classica, in cui a conservarsi è proprio il momento lineare.
+
+*Caso primario - traslazione*
+Consideriamo come primo caso, un sistema la cui variazione per la coordinata $q_j$, indichi una traslazione di tutto il sistema in una direzione.
+Ad esempio il centro di massa di un sistema in coordinate cartesiane.
+Questo significa che $q_j$ non può apparire in $T$, siccome una variazione dell'origine non può influenzare le velocità.
+$ pdv(T, q_j) = 0 $
+Inoltre assumiamo che il sistema sia conservativo, in cui $V$ indipendente dalla velocità.
+Le equazioni del moto di lagrange si riducono a:
+$ dv(,t) pdv(T, dot(q)_j) eq.triple dot(p)_j = - pdv(V, q_j) eq.triple Q_j $ <traslazione_lagrange>
+Sappiamo che $Q_j = sum_i arrow(F_i) dot pdv(arrow(r_i), q_j)$, e $dd(q_j)$ corrisponde ad una variazione nella posizione del sistema lungo un asse.
+#figure(
+  image("./images/qj_translation.png", width: 30%),
+  caption:[
+    Cambio di un vettore posizione sotto traslazione del sistema.
+  ]
+)
+I vettori in figura sono in relazione per la definizione di derivata:
+$ pdv(arrow(r_i), q_j) = lim_(dd(q_j) arrow.r 0) (arrow(r_i)(q_j + dd(q_j)) - arrow(r_i)(q_j))/dd(q_j) = dd(q_j)/dd(q_j) hat(n) = hat(n) $
+da cui
+$ Q_j = sum arrow(F_i) dot hat(n) = hat(n) dot arrow(F) $
+Ora per l'altra parte dello statement @traslazione_lagrange:
+$ T = 1/2 sum m_i arrow(dot(r)_i)^2 $
+il momento coniugato è
+$
+p_j = pdv(T, dot(q_j)) =& sum_i m_i arrow(dot(r)_i) dot pdv(arrow(dot(r)_i), dot(q)_j)\
+    =& sum_i m_i arrow(v_i) dot pdv(arrow(r_i), q_j)
+$
+da cui
+$ p_j = hat(n) dot sum_i m_i arrow(v_i) $
+che come predetto, è la componente lungo $hat(n)$ del momento lineare totale del sistema.
+
+Supponiamo ora che la coordinata $q_j$ appena discussa sia ciclica:
+$ - pdv(V, q_j) eq.triple Q_j = 0 $
+Otteniamo il familiare teorema di conservazione per il momento lineare, se si vanifica una comp. della forza, allora si conserva
+la relativa quantità di moto.
+
+*Caso secondario - rotazione*
+La situazione è analoga con coordinata ciclica, ma $q_j$ è coordinata la cui variazione $dd(q_j)$ corrisponde ad una variazione angolare lungo un asse del sistema.
+Nuovamente, $T$ non contiene $q_j$ perché una rotazione del sistema non può modificare il magnitudo delle velocità.
+$ Q_j = sum_i F_i dot pdv(r_i, q_j) $
+in questo caso la derivata parziale però ha significato diverso. Vogliamo mostrare che in questo caso, con $q_j$ coordinata angolare, i $Q_j$ sono i componenti
+della forza di torsione lungo l'asse cui si svolge la rotazione e $p_j$ è la componente del momento angolare lungo quell'asse.
+
+Un cambiamento $dd(q_j)$ deve quindi corrispondere ad una variazione infinitesima del vettore $arrow(r_i)$, mantenendo costante il suo magnitudo.
+#figure(
+  image("./images/qj_rotation.png", width: 30%),
+  caption:[
+    Variazione di un vettore posizione sotto rotazione del sistema.
+  ]
+)
+Il magnitudo si ottiene facilmente
+$ abs(dd(arrow(r_i))) = r_i "sin" theta dd(q_j), quad abs(pdv(arrow(r_i), q_j)) = r_i "sin" theta $
+in forma vettoriale
+$ pdv(arrow(r_i), q_j) = hat(n) times arrow(r_i) $ <ausiliare1>
+Il risultato ci permette di esprimere le forze generalizzate come
+$ 
+Q_j =& sum_i arrow(F_i) dot hat(n) times arrow(r_i)\
+=& sum_i hat(n) dot arrow(r_i) times arrow(F_i)
+$
+da cui
+$ Q_j = hat(n) dot sum_i arrow(N_i) = hat(n) dot arrow(N) $
+che dimostra la prima parte. Manipolando similarmente $p_j$ con @ausiliare1, otteniamo la dimostrazione per la seconda parte:
+$ p_j = pdv(T, dot(q)_j) = sum_i m_i arrow(v_i) dot pdv(arrow(r_i), q_j) = sum_i hat(n) dot arrow(r_i) times m_i arrow(v_i) = hat(n) times sum_i arrow(L_i) = hat(n) dot arrow(L). $
+
+I teoremi di conservazione appena visti sono in stretta relazione con le _proprietà di simmetria_ del sistema.
+Ad esempio se il sistema ha simmetria sferica, tutte le componenti del momento angolare si conservano, se 
+invece la simmetria è solo su un asse, allora solo la rispettiva componente del momento angolare si conserva (e.g. $L_z$).
+
+= Teorema di Noether
+
+= Funzione energia e conservazione dell'energia
+
 
 

@@ -328,5 +328,27 @@ invece la simmetria è solo su un asse, allora solo la rispettiva componente del
 
 = Funzione energia e conservazione dell'energia
 
+Ci aspettiamo di ottenere il teorema di conservazione dell'energia dalla formulazione lagrangiana, per sistemi in cui le forze sono derivabili da un
+potenziale unicamente dalla posizione.
+
+Consideriamo una Lagrangiana generale, funzione delle coordinate generalizzate $q_j$, delle velocità $dot(q)_j$ e anche con eventuale dipendenza esplicita dal tempo.
+$ dv(L, t) = sum_j pdv(L, q_j) dot(q)_j + sum_j pdv(L, dot(q)_j) dot.double(q)_j + pdv(L, t). $ <lagrangiana_derivata>
+dalle equazioni di Lagrange
+$ pdv(L, q_j) = dv(,t) pdv(L, dot(q)_j) $
+quindi possiamo riscrivere @lagrangiana_derivata come
+$ dv(L, t) = sum_j dv(,t) (pdv(L, dot(q)_j)) dot(q)_j + sum_j pdv(L, dot(q)_j) pdv(dot(q)_j, t) + pdv(L, t).\
+dv(L, t) = sum_j dv(,t) (dot(q)_j pdv(L, dot(q)_j) + pdv(L, t).
+$
+Da cui segue immediatamente la formulazione cercata
+$ dv(,t) (sum_j dot(q)_j pdv(L, dot(q)_j) - L) + pdv(L, t) = 0. $
+Chiameremo la quantità tra parentesi _funzione energia_, denotata con $h$:
+$ h(q_1,...,q_n; dot(q)_1, ..., dot(q)_n; t) = sum_j dot(q)_j pdv(L, dot(q)_j) - L $
+possiamo quindi esprimere la condizione precedente come:
+$ dv(h, t) = - pdv(L, t) $
+Questo risultato è importante, esprime due concetti fondamentali sulla natura del sistema:
++ se la variazione temporale della lagrangiana è nulla, allora la quantità $h$ resta costante.
++ la Lagrangiana non è necessariamente una costante del moto anche se eventualmente non avesse dipendenza esplicita dal tempo.
+
+
 
 
